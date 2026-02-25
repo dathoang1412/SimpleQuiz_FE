@@ -45,7 +45,7 @@ const QuestionList = () => {
         if (!questionToDelete) return;
         try {
             await api.delete(`/questions/${questionToDelete}`);
-            setQuestions(questions.filter(q => q._id !== questionToDelete));
+            setQuestions(prev => prev.filter(q => q._id !== questionToDelete));
         } catch (err) {
             alert('Failed to delete question.');
         } finally {
